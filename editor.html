@@ -575,7 +575,8 @@ function calc(){
     if(avoid.includes(s))return null;if(s===target)return[];
     const prev=new Map([[s,null]]),q=[s];
     while(q.length){const n=q.shift();
-      for(const{to,e}of adj.get(n)||[]){if(prev.has(to)||avoid.includes(to)||otherNeg(e,own))continue;prev.set(to,{n,e});
+      const via=prev.get(n)&&prev.get(n).e.c,excl=via&&(cm[via].t==='conmutador'||cm[via].t==='relay5')?via:null; // las dos posiciones de un conmutador nunca están unidas a la vez
+      for(const{to,e}of adj.get(n)||[]){if((excl&&e.c===excl)||prev.has(to)||avoid.includes(to)||otherNeg(e,own))continue;prev.set(to,{n,e});
         if(to===target){const path=[];let cur=to;while(prev.get(cur)){const p=prev.get(cur);path.push({e:p.e,t:cur,s:p.n});cur=p.n}return path}
         q.push(to)}}
     return null;
@@ -2278,7 +2279,8 @@ window.APPBACK=()=>{const a=$('#ask');if(a.classList.contains('open')){const b=a
   if($('#menu').classList.contains('open')){$('#menu').classList.remove('open');return true}
   if(pending){pending=null;render(false);return true}if(selMode||MSEL.size){selMode=false;MSEL.clear();selUI();render(false);return true}
   if(SIM.on){simStop();return true}return false};
-window.APPOPEN=(name,data)=>{if(!data||!Array.isArray(data.comps)||$('#dlg').classList.contains('lock'))return false;libFolder='all';$('#dlg').classList.add('open');importData(name,data);return true};
+window.APPOPEN=(name,data)=>{if(!data||!Array.isArray(data.comps)||$('#dlg').classList.contains('lock'))return false;libFolder='all';data.comps=data.comps.filter(c=>TYPES[c.t]);delete data.docId;delete data.docName;const same=JSON.stringify(data);let it=libLoad().items.find(i=>i.name===name&&JSON.stringify(i.data)===same);
+  if(!it){importData(name,data);it=libLoad().items.at(-1)}if(it){$('#dlg').classList.add('open');renderLib();libOpenDoc(it.id)}return true};
 window.APPHIDE=()=>{if(SIM.on)simTonesOff();seenNow()};
 (function boot(){const P=profLoad();if(!P.list.length){setKeys('');init();updUser();return}
   const u=P.list.find(x=>x.id===sessionStorage.getItem('esq-user'));if(u){PROF=u;setKeys(u.id);init();updUser();return}
