@@ -69,7 +69,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;
   if(D.f){F=D.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===t));draw()}
   else if(D.b){cur=D.b;const ms=(matches().find(x=>x.b.n===cur)||{ms:[]}).ms;mod=ms.length===1?ms[0]:null;draw();if(innerWidth<=760)$('#det').scrollIntoView({behavior:'smooth'})}
-  else if(D.g||D.old){if(NAPP&&NAPP.openSchemes)NAPP.openSchemes(D.old||D.g,D.old?'coche':'circ')}
+  else if(D.g||D.old){if(NAPP&&NAPP.openSchemes)NAPP.openSchemes(D.old||D.g,D.old?'coche':'circ');else say('Cierra la app del todo y vuelve a abrirla para terminar de actualizarla.')}
   else if('m'in D){mod=D.m||null;draw()}
   else if(D.o){const f=FILES.find(f=>f.id===D.o);if(NAPP){if(/\.json$/i.test(f.name)){try{const o=JSON.parse(await f.blob.text());if(Array.isArray(o.comps)){NAPP.openCircuit(f.t,o);return}}catch(_){}}NAPP.view(f.blob,f.name);return}if(f.blob.type==='application/octet-stream')save(f.blob,f.name);else{const u=URL.createObjectURL(f.blob);if(!window.open(u))save(f.blob,f.name)}}
   else if(D.d){if(D.ok){await tx('readwrite',s=>s.delete(D.d));await reload();draw()}else{D.ok=1;t.textContent='¿Seguro?'}}
