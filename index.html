@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1f2430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Esquemas">
+<title>Esquemas eléctricos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1f2430;overflow:hidden;overscroll-behavior:none;font-family:system-ui,-apple-system,Roboto,sans-serif}
+body{display:flex;flex-direction:column;position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#views{flex:1;position:relative;min-height:0;background:#f3efe6}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+iframe.on{visibility:visible}
+nav{flex:none;display:flex;background:#1f2430;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:48px;border:0;background:none;color:#b4bac6;font:600 13px system-ui,-apple-system,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;border-top:3px solid transparent;-webkit-tap-highlight-color:transparent}
+nav button[aria-selected=true]{color:#fff;border-top-color:#ffa94d}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.kb nav{display:none}
+#note{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2430;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%;display:none;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<div id="views"></div>
+<nav role="tablist">
+  <button role="tab" data-v="editor" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M2 12h5M17 12h5M7 12l9-6"/><circle cx="7" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg>Mis esquemas</button>
+  <button role="tab" data-v="marcas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Marca y modelo</button>
+</nav>
+<div id="note" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
